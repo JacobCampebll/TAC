@@ -4,26 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Allen Company · Department Sites</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
 <meta name="description" content="One place to find every Allen Company department site.">
 <style>
   :root {
-    --bg: #f5f4f0; --card: #ffffff; --ink: #1c1d1f; --muted: #5d6066;
-    --line: #dddbd4; --accent: #b8471b; --accent-ink: #ffffff; --head: #1f2a33;
+    --bg: #f4f6f8; --card: #ffffff; --ink: #182430; --muted: #5b6672;
+    --line: #e4e9ee; --accent: #166534; --accent-ink: #ffffff; --head: #14532d;
   }
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #15181b; --card: #1e2226; --ink: #ecebe7; --muted: #a2a6ab;
-            --line: #30353a; --accent: #e0703f; --head: #0e1113; }
+    :root { --bg: #111814; --card: #1a221d; --ink: #e8eee9; --muted: #9fb0a5;
+            --line: #2a352e; --accent: #4ade80; --head: #14532d; }
   }
   * { box-sizing: border-box; }
   body { margin: 0; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
          background: var(--bg); color: var(--ink); }
   header { background: var(--head); color: #fff; padding: 2.25rem 1.25rem 2rem; }
   .wrap { max-width: 1120px; margin: 0 auto; }
-  .brand { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; opacity: .75; margin: 0; }
-  h1 { font-size: clamp(1.6rem, 4vw, 2.3rem); margin: .25rem 0 1.25rem; line-height: 1.2; }
+  .allen-logo { display: block; height: 52px; width: auto; color: #fff; }
+  @media (max-width: 520px) { .allen-logo { height: 38px; } }
+  h1 { font-size: clamp(1.4rem, 3.5vw, 1.9rem); margin: 1rem 0 1.25rem; line-height: 1.2; }
   .search { width: 100%; max-width: 560px; padding: .8rem 1rem; font-size: 1rem; border-radius: 8px;
             border: 0; outline: 3px solid transparent; }
-  .search:focus { outline-color: var(--accent); }
+  .search:focus { outline-color: #86efac; }
   nav { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
   nav a { color: #fff; text-decoration: none; font-size: .85rem; padding: .3rem .7rem;
           border: 1px solid rgba(255,255,255,.3); border-radius: 999px; }
@@ -47,7 +50,15 @@
 <body>
 <header>
   <div class="wrap">
-    <p class="brand">The Allen Company</p>
+    <svg class="allen-logo" viewBox="0 0 760 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Allen Co. Inc">
+      <rect x="0" y="0" width="760" height="15" fill="currentColor"/>
+      <text x="10" y="102" font-family="'Archivo Black', 'Arial Black', Arial, sans-serif" font-weight="900" font-size="48" fill="currentColor">THE</text>
+      <text x="384" y="107" text-anchor="middle" font-family="'Archivo Black', 'Arial Black', Arial, sans-serif" font-weight="900" font-size="112" letter-spacing="-8" fill="currentColor">ALLEN</text>
+      <text x="750" y="102" text-anchor="end" font-family="'Archivo Black', 'Arial Black', Arial, sans-serif" font-weight="900" font-size="48" fill="currentColor">CO.</text>
+      <rect x="10" y="126" width="228" height="13" fill="currentColor"/>
+      <text x="384" y="148" text-anchor="middle" font-family="'Archivo Black', 'Arial Black', Arial, sans-serif" font-weight="900" font-size="46" fill="currentColor" transform="translate(384,148) skewX(-13) translate(-384,-148)">INC</text>
+      <rect x="530" y="126" width="220" height="13" fill="currentColor"/>
+    </svg>
     <h1>Department Sites</h1>
     <input class="search" id="q" type="search" placeholder="Search sites, e.g. &ldquo;time cards&rdquo; or &ldquo;mix&rdquo;" aria-label="Search sites" autocomplete="off">
     <nav id="nav" aria-label="Departments"></nav>
